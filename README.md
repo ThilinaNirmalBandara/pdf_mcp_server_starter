@@ -1,4 +1,6 @@
 # PDF MCP Server Starter
+![CI](https://github.com/ThilinaNirmalBandara/pdf_mcp_server_starter/actions/workflows/ci.yml/badge.svg)
+
 
 This project contains a local MCP server for working with PDF files. The server provides safe, scriptable PDF tools and is designed to be run locally so you can operate on documents without uploading them to third-party services.
 
