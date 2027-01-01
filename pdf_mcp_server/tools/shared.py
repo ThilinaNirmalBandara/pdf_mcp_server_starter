@@ -12,7 +12,7 @@ def _safe_path(relative_path: str) -> Path:
     """Resolve a path inside WORKSPACE and prevent path traversal."""
     path = (WORKSPACE / relative_path).resolve()
     workspace_root = WORKSPACE.resolve()
-    if not str(path).startswith(str(workspace_root)):
+    if not path.is_relative_to(workspace_root):
         raise ValueError("Access denied: path must stay inside the workspace folder.")
     return path
 

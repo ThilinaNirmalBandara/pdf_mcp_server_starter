@@ -149,11 +149,9 @@ def optimize_pdf_basic(pdf_path: str, output_pdf: str) -> str:
     writer = PdfWriter()
 
     for page in reader.pages:
-        try:
-            page.compress_content_streams()
-        except Exception:
-            pass
-        writer.add_page(page)
+        # pypdf can only compress pages that already belong to a writer.
+        writer_page = writer.add_page(page)
+        writer_page.compress_content_streams()
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("wb") as f:
